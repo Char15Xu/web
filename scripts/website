@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Convenient terminal entry point for website writing and publishing."""
+import os
+from pathlib import Path
+import sys
+
+HELP = """Website writing commands (run from any folder)
+
+  website preview   Open a local preview, including drafts. Control-C stops it.
+  website check     Validate notes marked publish: true without changing files.
+  website publish   Review and confirm a release, then commit and push it.
+  website help      Show these commands.
+
+Write notes in: ~/wiki/website
+Only opted-in notes and referenced attachments inside that folder can publish.
+Preview takes a snapshot; stop and rerun it after editing.
+
+Examples:
+  website preview
+  website preview --port 8002
+  website publish
+"""
+args = sys.argv[1:]
+if not args or args[0] in ('help', '-h', '--help'):
+    print(HELP)
+    sys.exit(0)
+if args[0] not in ('preview', 'check', 'publish'):
+    print('Unknown command: ' + args[0] + '\nRun website help.', file=sys.stderr)
+    sys.exit(2)
+script = Path(__file__).resolve().with_name('publish.py')
+os.execv(sys.executable, [sys.executable, str(script), *args])

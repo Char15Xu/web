@@ -1,0 +1,8 @@
+title: Charles Tianyang Xu
+exclude:
+  - README.md
+  - docs
+  - templates
+  - scripts
+  - tests
+  - writings/manifest.json

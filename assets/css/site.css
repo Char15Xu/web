@@ -1,0 +1,185 @@
+/* Design tokens: one reading column, neutral surfaces, and a shared spacing scale. */
+:root {
+  color-scheme: light;
+  --color-bg: #faf9f6;
+  --color-text: #292925;
+  --color-body: #52524c;
+  --color-subtle: #72726a;
+  --color-soft: #eeede7;
+  --color-border: #deddd5;
+  --color-accent: #5779b0;
+  --reading-width: 680px;
+  --page-gutter: 24px;
+  --heading-marker-width: 16px;
+  --heading-marker-gap: 8px;
+  --heading-marker-lane: calc(var(--heading-marker-width) + var(--heading-marker-gap));
+  --layout-width: calc(var(--reading-width) + var(--heading-marker-lane));
+  --page-edge-left: max(var(--page-gutter), calc((100% - var(--layout-width)) / 2), env(safe-area-inset-left, 0px));
+  --page-edge-right: max(var(--page-gutter), calc((100% - var(--layout-width)) / 2), env(safe-area-inset-right, 0px));
+  --space-half: 4px;
+  --space-1: 8px;
+  --control-size: 32px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 72px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #272727;
+  --color-text: #f1f0eb;
+  --color-body: #c8c8c1;
+  --color-subtle: #a5a59d;
+  --color-soft: #333330;
+  --color-border: #454540;
+  --color-accent: #5779b0;
+}
+*, *::before, *::after { box-sizing: border-box; }
+/* Animate shared color tokens once so every surface stays in sync. */
+@property --color-bg { syntax: "<color>"; inherits: true; initial-value: #faf9f6; }
+@property --color-text { syntax: "<color>"; inherits: true; initial-value: #292925; }
+@property --color-body { syntax: "<color>"; inherits: true; initial-value: #52524c; }
+@property --color-subtle { syntax: "<color>"; inherits: true; initial-value: #72726a; }
+@property --color-soft { syntax: "<color>"; inherits: true; initial-value: #eeede7; }
+@property --color-border { syntax: "<color>"; inherits: true; initial-value: #deddd5; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme-transition] {
+    transition: --color-bg 400ms ease, --color-text 400ms ease,
+      --color-body 400ms ease, --color-subtle 400ms ease,
+      --color-soft 400ms ease, --color-border 400ms ease;
+  }
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  background: var(--color-bg);
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+/* Clip sideways paint without creating a nested scroller around the sticky header.
+   Keep native vertical scrolling and pinch zoom; suppress edge rubber-banding. */
+html, body {
+  overscroll-behavior: none;
+  touch-action: pan-y pinch-zoom;
+}
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+/* Background-drawn underlines share the animated palette, including visited links.
+   Cloning the decoration keeps it on each line of wrapped article links. */
+:where(.site-content, .course-page__list, .article-content) a:not(.icon-link) {
+  text-decoration: none;
+  padding-bottom: 1px;
+  background-image: linear-gradient(var(--color-border), var(--color-border));
+  background-size: 100% 1px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+a:hover { color: var(--color-accent); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 5px; border-radius: 3px; }
+
+/* Shared reading column and compact controls for every page. */
+/* The marker lane belongs inside the page, never inside its outer margin.
+   All ordinary text and header controls share the edge after that lane. */
+.site-shell, .reading-shell {
+  margin-inline: var(--page-edge-left) var(--page-edge-right);
+  padding-inline-start: var(--heading-marker-lane);
+}
+/* shadcn/ui Button ghost + icon sizes, adapted for static links and buttons. */
+[data-slot="button"][data-variant="ghost"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-subtle);
+  background: transparent;
+  cursor: pointer;
+}
+[data-slot="button"][data-size="icon-xs"] { width: 28px; height: 28px; }
+[data-slot="button"][data-variant="ghost"]:hover { background: var(--color-soft); color: var(--color-text); }
+[data-slot="button"]:focus-visible {
+  outline-offset: 1px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+[data-slot="button"] svg { pointer-events: none; flex-shrink: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="button"], .site-nav a, .disclosure-summary {
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+  [data-slot="button"]:active { transform: scale(.96); }
+}
+.icon-link svg { width: 18px; height: 18px; fill: currentColor; }
+.icon-link .icon-email { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle__option { display: none; place-items: center; }
+.theme-toggle__option svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* Show the icon for the action: sun in dark mode, moon in light mode. */
+[data-theme-active="dark"] .theme-toggle__light, [data-theme-active="light"] .theme-toggle__dark { display: grid; }
+/* A viewport-wide fixed surface covers the safe area directly. No clipped
+   pseudo-elements or oversized shadows are needed to hide scrolling content. */
+.site-header, .subpage-topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  background: var(--color-bg);
+}
+.site-shell { padding-top: var(--fixed-header-height, 96px); }
+.reading-shell { padding-top: var(--fixed-header-height, 64px); }
+
+.subpage-topbar { isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 64px; padding-block: calc(var(--space-2) + env(safe-area-inset-top, 0px)) var(--space-2); padding-inline: calc(var(--page-edge-left) + var(--heading-marker-lane)) var(--page-edge-right); background: var(--color-bg); }
+.subpage-back { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--control-size); color: var(--color-subtle); font-size: 14px; text-decoration: none; }
+.subpage-back::before { content: "←"; }
+@media (max-width: 600px) {
+  .subpage-topbar { min-height: calc(48px + env(safe-area-inset-top, 0px)); padding-block: calc(var(--space-1) + env(safe-area-inset-top, 0px)) var(--space-1); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Article content has its own layer below the fixed header. */
+.article-content { position: relative; z-index: 0; }
+.article-content :is(h1, h2, h3, h4) { scroll-margin-top: calc(88px + env(safe-area-inset-top, 0px)); }
+
+
+@media (pointer: coarse) {
+  .contact-links .icon-link, .theme-toggle { width: 40px; height: 40px; }
+  .subpage-back { min-height: 40px; }
+}
+
+/* Put markers in the heading's own line box so Safari shares its baseline.
+   The negative inline space uses only the reserved marker lane. */
+:is(.section-title, .article-content h2)::before {
+  content: "#";
+  display: inline-block;
+  width: var(--heading-marker-width);
+  margin-inline-start: calc(-1 * var(--heading-marker-lane));
+  margin-inline-end: var(--heading-marker-gap);
+  vertical-align: baseline;
+  text-align: end;
+  font-family: inherit;
+  font-size: 1em;
+  line-height: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-subtle);
+  opacity: .55;
+}
+
+.theme-toggle__light { position: relative; }
+.sun-motion { position: absolute; inset: 0; pointer-events: none; }
+.theme-toggle__light:has(.sun-motion svg) > svg { visibility: hidden; }
+.sun-motion svg path { stroke: currentColor; }

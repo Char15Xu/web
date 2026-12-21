@@ -1,0 +1,40 @@
+/* Course and writing components. Colors, typography, controls, and viewport rules
+   come from site.css, shared with the homepage. */
+.course-page, .article-shell { padding-bottom: var(--space-5); }
+.course-header, .article-content { padding-top: var(--space-3); }
+.course-page__title, .article-content h1 { margin: 0 0 var(--space-3); color: var(--color-text); font: 400 32px/1.25 Georgia, "Times New Roman", "Songti SC", serif; letter-spacing: -.7px; overflow-wrap: anywhere; }
+.course-page__subtitle { margin: calc(-1 * var(--space-2)) 0 var(--space-3); color: var(--color-subtle); font-size: 13px; }
+.course-page__list { margin: 0; padding-left: 20px; color: var(--color-body); }
+.course-page__list li { padding: 0; margin-bottom: var(--space-1); font-size: 16px; line-height: 1.55; }
+.course-page__list li::marker { color: var(--color-subtle); }
+.course-page__list strong { color: var(--color-text); font-weight: 500; }
+.article-content { min-width: 0; color: var(--color-body); font-size: 17px; line-height: 1.55; overflow-wrap: anywhere; }
+.article-content h1 ~ h1 { margin-top: var(--space-5); }
+.article-content h2 { position: relative; margin: var(--space-4) 0 var(--space-1); color: var(--color-text); font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: -.4px; }
+.article-content h3 { margin: var(--space-3) 0 var(--space-1); color: var(--color-text); font-size: 18px; font-weight: 500; line-height: 1.45; }
+.article-content h4 { margin: var(--space-2) 0 var(--space-1); color: var(--color-text); font-size: 16px; font-weight: 600; line-height: 1.5; }
+.article-content p, .article-content ul, .article-content ol { margin: 0 0 var(--space-2); }
+.article-content ul, .article-content ol { padding-left: 24px; }
+.article-content li { margin-bottom: var(--space-half); }
+.article-content li::marker { color: var(--color-subtle); }
+.article-content li > p { margin-bottom: var(--space-1); }
+.article-content img, .article-content video { display: block; width: 100%; max-width: 100%; height: auto; max-height: 420px; object-fit: contain; margin: var(--space-2) auto var(--space-1); border-radius: 6px; }
+.article-content figure { min-width: 0; margin: var(--space-2) 0; }
+.article-content figcaption { margin-top: var(--space-half); color: var(--color-subtle); font-size: 13px; line-height: 1.45; text-align: center; }
+.article-content .article-media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); align-items: start; gap: var(--space-2); margin-block: var(--space-2); }
+.article-content .article-media-grid > * { min-width: 0; margin: 0; }
+.article-content .article-media-grid img, .article-content .article-media-grid video { max-height: 320px; margin: 0 auto; }
+.article-content code { padding: 2px 5px; border-radius: 4px; background: var(--color-soft); color: var(--color-text); font-size: .9em; }
+.article-content pre { margin: var(--space-3) 0; padding: var(--space-2); border-radius: 6px; background: var(--color-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+.article-content pre code { padding: 0; background: transparent; }
+.article-content blockquote { margin: var(--space-3) 0; padding-left: var(--space-2); border-left: 2px solid var(--color-border); color: var(--color-subtle); }
+.article-content table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: var(--space-3) 0; font-size: 14px; }
+.article-content th, .article-content td { padding: 8px 6px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border); overflow-wrap: anywhere; }
+.article-content th { color: var(--color-text); font-weight: 500; }
+.article-content table img { width: 100%; max-height: 240px; }
+.article-content .math-display, .article-content .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; margin: var(--space-3) 0; }
+@media (max-width: 600px) {
+  .course-header, .article-content { padding-top: var(--space-2); }
+  .course-page__title, .article-content h1 { font-size: 28px; }
+  .article-content th, .article-content td { padding-inline: 4px; }
+}

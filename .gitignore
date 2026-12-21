@@ -1,0 +1,6 @@
+.DS_Store
+.publish-local.json
+__pycache__/
+.env
+.env.*
+*.bundle
