@@ -19,6 +19,14 @@
   --space-half: 4px;
   --space-1: 8px;
   --control-size: 32px;
+  --control-radius: 9px;
+  --control-muted: #606059;
+  --control-accent: #345987;
+  --control-hover: rgb(70 80 94 / 7%);
+  --control-selected: rgb(108 145 197 / 14%);
+  --control-pressed: rgb(108 145 197 / 23%);
+  --control-depth: inset 0 1px 0 rgb(255 255 255 / 75%),
+    inset 0 0 0 1px rgb(56 76 102 / 8%), 0 1px 3px rgb(36 45 60 / 5%);
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 32px;
@@ -27,6 +35,13 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --control-muted: #bcbcb6;
+  --control-accent: #b6d3ff;
+  --control-hover: rgb(255 255 255 / 8%);
+  --control-selected: rgb(142 183 239 / 15%);
+  --control-pressed: rgb(142 183 239 / 24%);
+  --control-depth: inset 0 1px 0 rgb(255 255 255 / 14%),
+    inset 0 0 0 1px rgb(255 255 255 / 6%), 0 1px 3px rgb(0 0 0 / 10%);
   --color-bg: #272727;
   --color-text: #f1f0eb;
   --color-body: #c8c8c1;
@@ -86,7 +101,11 @@ a { color: inherit; }
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-a:hover { color: var(--color-accent); }
+::selection { background: var(--control-pressed); color: var(--color-text); }
+@media (hover: hover) {
+  a:not([data-slot]):hover { color: var(--control-accent); }
+}
+a:not([data-slot]):active { color: var(--control-accent); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 5px; border-radius: 3px; }
 
 /* Shared reading column and compact controls for every page. */
@@ -96,34 +115,64 @@ a:hover { color: var(--color-accent); }
   margin-inline: var(--page-edge-left) var(--page-edge-right);
   padding-inline-start: var(--heading-marker-lane);
 }
-/* shadcn/ui Button ghost + icon sizes, adapted for static links and buttons. */
-[data-slot="button"][data-variant="ghost"] {
+/* Static shadcn/ui ghost Button variants. Native anchors retain link semantics. */
+[data-slot="button"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  color: var(--control-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+[data-slot="button"][data-size="sm"] {
+  min-height: var(--control-size);
+  padding: var(--space-half) var(--space-1);
+  font-size: 13px;
+  line-height: 1.6;
+}
+[data-size="icon-sm"], [data-size="icon-xs"] {
   flex-shrink: 0;
   width: var(--control-size);
   height: var(--control-size);
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  color: var(--color-subtle);
+}
+[data-size="icon-xs"] { --control-size: 28px; }
+[data-slot="button"] svg { pointer-events: none; flex-shrink: 0; }
+
+:is([data-variant="ghost"], [data-slot="accordion-trigger"]) {
+  border-radius: var(--control-radius);
   background: transparent;
   cursor: pointer;
 }
-[data-slot="button"][data-size="icon-xs"] { width: 28px; height: 28px; }
-[data-slot="button"][data-variant="ghost"]:hover { background: var(--color-soft); color: var(--color-text); }
-[data-slot="button"]:focus-visible {
-  outline-offset: 1px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 25%, transparent);
-}
-[data-slot="button"] svg { pointer-events: none; flex-shrink: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  [data-slot="button"], .site-nav a, .disclosure-summary {
-    transition: background-color 140ms ease, color 140ms ease;
+@media (hover: hover) {
+  :is([data-variant="ghost"], [data-slot="accordion-trigger"]):hover {
+    color: var(--control-accent);
+    background-color: var(--control-hover);
   }
-  [data-slot="button"]:active { transform: scale(.96); }
+}
+[data-variant="ghost"][aria-current] {
+  color: var(--control-accent);
+  background-color: var(--control-selected);
+  box-shadow: var(--control-depth);
+}
+:is([data-variant="ghost"], [data-slot="accordion-trigger"]):focus-visible {
+  color: var(--control-accent);
+  outline: 2px solid var(--control-accent);
+  outline-offset: 1px;
+}
+:is([data-variant="ghost"], [data-slot="accordion-trigger"]):active {
+  color: var(--control-accent);
+  background-color: var(--control-pressed);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-variant="ghost"], [data-slot="accordion-trigger"]) {
+    transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+  :is([data-variant="ghost"], [data-slot="accordion-trigger"]):active { transition-duration: 60ms; }
+  a:not([data-slot]) { transition: color 150ms ease; }
 }
 .icon-link svg { width: 18px; height: 18px; fill: currentColor; }
 .icon-link .icon-email { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -131,19 +180,30 @@ a:hover { color: var(--color-accent); }
 .theme-toggle__option svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 /* Show the icon for the action: sun in dark mode, moon in light mode. */
 [data-theme-active="dark"] .theme-toggle__light, [data-theme-active="light"] .theme-toggle__dark { display: grid; }
-/* A viewport-wide fixed surface covers the safe area directly. No clipped
-   pseudo-elements or oversized shadows are needed to hide scrolling content. */
+/* One frosted layer for the fixed bar, with an opaque fallback. */
 .site-header, .subpage-topbar {
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
   background: var(--color-bg);
 }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media not (prefers-reduced-transparency: reduce) {
+    .site-header, .subpage-topbar {
+      background: color-mix(in srgb, var(--color-bg) 90%, transparent);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+  }
+}
+@media (forced-colors: active) {
+  [data-variant="ghost"][aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+}
 .site-shell { padding-top: var(--fixed-header-height, 96px); }
 .reading-shell { padding-top: var(--fixed-header-height, 64px); }
 
-.subpage-topbar { isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 64px; padding-block: calc(var(--space-2) + env(safe-area-inset-top, 0px)) var(--space-2); padding-inline: calc(var(--page-edge-left) + var(--heading-marker-lane)) var(--page-edge-right); background: var(--color-bg); }
-.subpage-back { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--control-size); color: var(--color-subtle); font-size: 14px; text-decoration: none; }
+.subpage-topbar { isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 64px; padding-block: calc(var(--space-2) + env(safe-area-inset-top, 0px)) var(--space-2); padding-inline: calc(var(--page-edge-left) + var(--heading-marker-lane)) var(--page-edge-right); }
+.subpage-back { margin-inline-start: calc(-1 * var(--space-1)); }
 .subpage-back::before { content: "←"; }
 @media (max-width: 600px) {
   .subpage-topbar { min-height: calc(48px + env(safe-area-inset-top, 0px)); padding-block: calc(var(--space-1) + env(safe-area-inset-top, 0px)) var(--space-1); }
@@ -157,7 +217,7 @@ a:hover { color: var(--color-accent); }
 
 @media (pointer: coarse) {
   .contact-links .icon-link, .theme-toggle { width: 40px; height: 40px; }
-  .subpage-back { min-height: 40px; }
+  [data-slot="button"].subpage-back { min-height: 40px; }
 }
 
 /* Put markers in the heading's own line box so Safari shares its baseline.

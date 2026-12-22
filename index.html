@@ -15,8 +15,8 @@
   <title>Charles Tianyang Xu</title>
   <meta name="description" content="Charles Tianyang Xu — ML &amp; Systems at Columbia. Education, selected builds, and writings.">
   <script src="/assets/js/theme.js?v=notebook-2"></script>
-  <link rel="stylesheet" href="/assets/css/site.css?v=notebook-2">
-  <link rel="stylesheet" href="/assets/css/home.css?v=notebook-2">
+  <link rel="stylesheet" href="/assets/css/site.css?v=notebook-3">
+  <link rel="stylesheet" href="/assets/css/home.css?v=notebook-4">
 </head>
 
 <body class="home-page">
@@ -55,27 +55,27 @@
           </a>
         </div>
       <nav class="site-nav" aria-label="Primary">
-          <a href="#about">About Me</a>
-          <a href="#education">Education</a>
-          <a href="#builds">Builds</a>
-          <a href="#Writings">Writings</a>
+          <a data-slot="button" data-variant="ghost" data-size="sm" href="#about">About Me</a>
+          <a data-slot="button" data-variant="ghost" data-size="sm" href="#education">Education</a>
+          <a data-slot="button" data-variant="ghost" data-size="sm" href="#builds">Builds</a>
+          <a data-slot="button" data-variant="ghost" data-size="sm" href="#Writings">Writings</a>
         </nav>
       <div data-theme-toggle-slot></div>
     </header>
     <main id="main" class="site-content" tabindex="-1">
         <section id="about" class="content-section about-section" aria-label="About Me">
           <details class="section-disclosure" open>
-            <summary class="disclosure-summary"><h2 class="section-title">About Me</h2></summary>
-            <div class="disclosure-content">
+            <summary class="disclosure-summary" data-slot="accordion-trigger"><h2 class="section-title">About Me</h2></summary>
+            <div class="disclosure-panel"><div class="disclosure-content">
               <p class="page-ending" aria-label="Thinking, working, debugging, eating, reading, walking, pondering, learning, creating, listening, watching, connecting, playing, resting"><span class="status-word" aria-hidden="true">Thinking</span></p>
-            </div>
+            </div></div>
           </details>
         </section>
 
         <section id="education" class="content-section" aria-label="Education">
           <details class="section-disclosure" open>
-            <summary class="disclosure-summary"><h2 class="section-title">Education</h2></summary>
-            <div class="disclosure-content">
+            <summary class="disclosure-summary" data-slot="accordion-trigger"><h2 class="section-title">Education</h2></summary>
+            <div class="disclosure-panel"><div class="disclosure-content">
 
           <div class="education-item entry">
             <svg class="education-logo" viewBox="0 580 1010 1010" role="img" aria-label="UC Berkeley seal">
@@ -97,18 +97,18 @@
                 <a class="education-degree" href="/columbia-computer-science/">M.S. Computer Science</a>
             </div>
           </div>
-            </div>
+            </div></div>
           </details>
         </section>
 
         <section id="builds" class="content-section" aria-label="Builds">
           <details class="section-disclosure" open>
-            <summary class="disclosure-summary"><h2 class="section-title">Builds</h2></summary>
-            <div class="disclosure-content">
+            <summary class="disclosure-summary" data-slot="accordion-trigger"><h2 class="section-title">Builds</h2></summary>
+            <div class="disclosure-panel"><div class="disclosure-content">
 
           <details class="builds-section" id="builds-agent" data-default-collapsed>
-            <summary class="disclosure-summary"><h3 class="builds-theme">Agent</h3></summary>
-            <div class="disclosure-content">
+            <summary class="disclosure-summary" data-slot="accordion-trigger"><h3 class="builds-theme">Agent</h3></summary>
+            <div class="disclosure-panel"><div class="disclosure-content">
 <div class="project-item entry">
               <div class="project-heading">
                 <h4 class="project-title">Industrial Agent Interoperability via MCP</h4>
@@ -147,12 +147,12 @@
               <div class="project-meta-row"><span class="project-meta">Berkeley FHL Vive Center · 2024</span><span class="project-tag">Agents</span><span class="project-tag">NLP</span><span class="project-tag">Databases</span><span class="project-tag">RAG</span></div>
               <p class="project-desc">An agentic RAG system grounded in Berkeley CS course materials. Try at <a href="https://tai.berkeley.edu/" target="_blank" rel="noopener noreferrer">tai.berkeley.edu</a>.</p>
             </div>
-            </div>
+            </div></div>
           </details>
 
           <details class="builds-section" id="builds-system" data-default-collapsed>
-            <summary class="disclosure-summary"><h3 class="builds-theme">System</h3></summary>
-            <div class="disclosure-content">
+            <summary class="disclosure-summary" data-slot="accordion-trigger"><h3 class="builds-theme">System</h3></summary>
+            <div class="disclosure-panel"><div class="disclosure-content">
 <div class="project-item entry">
               <div class="project-heading">
                 <h4 class="project-title">Quake Cache</h4>
@@ -191,15 +191,15 @@
               <div class="project-meta-row"><span class="project-meta">Columbia · 2025</span><span class="project-tag">ML</span><span class="project-tag">Imitation Learning</span><span class="project-tag">Robotics</span><span class="project-tag">CV</span></div>
               <p class="project-desc">LLM-driven synthetic robot demonstrations for imitation learning in simulation.</p>
             </div>
-            </div>
+            </div></div>
           </details>
-            </div>
+            </div></div>
           </details>
         </section>
         <section id="Writings" class="content-section" aria-label="Writings">
           <details class="section-disclosure" data-default-collapsed>
-            <summary class="disclosure-summary"><h2 class="section-title">Writings</h2></summary>
-            <div class="disclosure-content">
+            <summary class="disclosure-summary" data-slot="accordion-trigger"><h2 class="section-title">Writings</h2></summary>
+            <div class="disclosure-panel"><div class="disclosure-content">
           <div class="writings-section">
             <ul class="writing-list">
 <!-- obsidian:writings:start -->
@@ -210,7 +210,7 @@
               <li><a href="/CS180/final_project/">Gradient Domain Fusion and Light Fields</a> <span class="writing-detail"><span class="writing-tags"><span class="writing-tag">CV</span><span class="writing-tag">Learning Notes</span></span><span class="writing-description">Poisson blending, mixed blending, and light field refocusing.</span></span></li>
             </ul>
           </div>
-            </div>
+            </div></div>
           </details>
         </section>
     </main>
